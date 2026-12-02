@@ -8,7 +8,7 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"fmt"
-	api "github.com/score2021/umanaged-agents-sdk-go/api"
+	api "github.com/ucloud/managed-agents-sdk-go/api"
 	"io"
 	"net/http"
 	"net/url"

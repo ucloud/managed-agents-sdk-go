@@ -37,7 +37,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -109,7 +109,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -187,7 +187,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -259,7 +259,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -332,7 +332,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -402,7 +402,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -475,7 +475,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -543,7 +543,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -613,7 +613,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -687,7 +687,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -757,7 +757,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -831,7 +831,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {
@@ -897,7 +897,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/score2021/umanaged-agents-sdk-go/api"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
 )
 
 func main() {

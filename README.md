@@ -1,7 +1,7 @@
 # Managed Agents Go SDK
 
 Generated preview **v1.0.0-alpha.1**. Breaking redesign; no old root model aliases.
-Module: `github.com/score2021/umanaged-agents-sdk-go`.
+Module: `github.com/ucloud/managed-agents-sdk-go`.
 
 ```go
 package main
@@ -10,7 +10,7 @@ import (
     "context"
     "fmt"
     "log"
-    sdk "github.com/score2021/umanaged-agents-sdk-go"
+    sdk "github.com/ucloud/managed-agents-sdk-go"
 )
 
 func main() {
@@ -24,7 +24,7 @@ func main() {
 ```
 
 Root files provide Client, Turn and lifecycle helpers; **api/** contains all generated resources,
-request/response models and the SSE runtime. Import it as `api "github.com/score2021/umanaged-agents-sdk-go/api"`.
+request/response models and the SSE runtime. Import it as `api "github.com/ucloud/managed-agents-sdk-go/api"`.
 
 `client.StartTurn(ctx, session, text, idempotencyKey)` returns a Turn. `turn.Wait(ctx)` returns the typed
 Turn status, answer and pending actions. `turn.Confirm`, `turn.SubmitFunctionResult`, `turn.Interrupt`
