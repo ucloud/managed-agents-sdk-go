@@ -1,4 +1,4 @@
-name: SDK verification
+name: SDK verification for GitHub PAT PoC
 on: [push, pull_request]
 permissions:
   contents: read
