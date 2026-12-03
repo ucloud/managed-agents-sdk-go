@@ -6,7 +6,7 @@
     ".openapi-generator/FILES": "17237f699ca981d1fab43f0e6f83ab36af4775d8e283189424c9248606e819de",
     ".openapi-generator/VERSION": "6bca493e22782f521103925c1cbc3e337931bef7dfd0ac74ae1b036e896344ee",
     "AGENTS.md": "0de5b077a3bc49cddcaa2c3fda54166ae2b1c4869d7610af755170d421c70911",
-    "README.md": "afda20816bde59e4749072dcc042a3277f413ae1849589ea700162a5733ef514",
+    "README.md": "b74241cb8816e12b5288932478390ac95a28a8ebcff8b72a0d6cf23bc618c8b7",
     "api/api_agents.go": "f1263c79e54f9f43ca80ab3c1a1f06623ac0f114fec82cd375d7b4a2aeb5a710",
     "api/api_environments.go": "ac57059ddfd919285660659a228263a1b927d9eade90e2c3431d76751c346384",
     "api/api_files.go": "888de84bed49931e33067bcd9bcf678f948862ca6c844d7b5e6272f4c29990f8",
@@ -21,7 +21,7 @@
     "api/api_usage.go": "ef9753de22d0e716b2e924090d07c4614ea5d0cd376b09d7bd0c5f8741f0d517",
     "api/api_vaults.go": "8b2bd618be564f6ca16aaf58b0aef210224a3183296bf6e73c2ca59216b99431",
     "api/client.go": "5b0adb8741a1ffb9c6944dbdd69d0b3744ea18f61afed07521fe9ac889d94441",
-    "api/configuration.go": "f9a6523760914fb9e21037c13d6031e4120b3917a7be19960e2d9d32f2c28019",
+    "api/configuration.go": "71396400ec43104abb183099db75286822415dabd7f8ca34be520cac3b2df744",
     "api/eventstream.go": "4b6284feb0db1782362bcdc5575247747ec33a2828b3aa7695b42550128d369d",
     "api/model_capacity_exceeded_details.go": "0e7dedabf2859cd25b9163689838c8d91aa4bb268300cca92ae95faa3f9c43d6",
     "api/model_capacity_exceeded_executions.go": "9d4c201d86fc3e97e08faa669bb80e33341e21d109649b48f2d04bf050fdc21d",
@@ -507,7 +507,7 @@
     "sdk/python/pyproject.toml": "fbdfa1e57e05b77f6edcdfb65124bf843cafe4c256a4ce1cb51b8c135d0888d3"
   },
   "language": "go",
-  "officialVersion": "1.0.0-alpha.3",
-  "sourceCommit": "c00ad3438b7fe3e3a85237ae6e4cf46a872068e5",
+  "officialVersion": "1.0.0-alpha.4",
+  "sourceCommit": "0645764a3593d1874258e19ec4026b0906ef94b9",
   "sourceRepository": "modelverse2/amanager"
 }
