@@ -36,6 +36,7 @@ type ResponseAgentListDataInner struct {
 	CreatedBy string `json:"created_by"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
+	ArchivedAt NullableString `json:"archived_at"`
 }
 
 type _ResponseAgentListDataInner ResponseAgentListDataInner
@@ -44,7 +45,7 @@ type _ResponseAgentListDataInner ResponseAgentListDataInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResponseAgentListDataInner(id string, type_ string, version int64, name string, description NullableString, system NullableString, model ResponseAgentListDataInnerModel, tools []interface{}, mcpServers []interface{}, skills []ResponseAgentListDataInnerSkillsInner, workspaceAgentsMd bool, contextManagement []interface{}, createdBy string, createdAt string, updatedAt string) *ResponseAgentListDataInner {
+func NewResponseAgentListDataInner(id string, type_ string, version int64, name string, description NullableString, system NullableString, model ResponseAgentListDataInnerModel, tools []interface{}, mcpServers []interface{}, skills []ResponseAgentListDataInnerSkillsInner, workspaceAgentsMd bool, contextManagement []interface{}, createdBy string, createdAt string, updatedAt string, archivedAt NullableString) *ResponseAgentListDataInner {
 	this := ResponseAgentListDataInner{}
 	this.Id = id
 	this.Type = type_
@@ -61,6 +62,7 @@ func NewResponseAgentListDataInner(id string, type_ string, version int64, name 
 	this.CreatedBy = createdBy
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
+	this.ArchivedAt = archivedAt
 	return &this
 }
 
@@ -436,6 +438,32 @@ func (o *ResponseAgentListDataInner) SetUpdatedAt(v string) {
 	o.UpdatedAt = v
 }
 
+// GetArchivedAt returns the ArchivedAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ResponseAgentListDataInner) GetArchivedAt() string {
+	if o == nil || o.ArchivedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ArchivedAt.Get()
+}
+
+// GetArchivedAtOk returns a tuple with the ArchivedAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ResponseAgentListDataInner) GetArchivedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArchivedAt.Get(), o.ArchivedAt.IsSet()
+}
+
+// SetArchivedAt sets field value
+func (o *ResponseAgentListDataInner) SetArchivedAt(v string) {
+	o.ArchivedAt.Set(&v)
+}
+
 func (o ResponseAgentListDataInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -461,6 +489,7 @@ func (o ResponseAgentListDataInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_by"] = o.CreatedBy
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
+	toSerialize["archived_at"] = o.ArchivedAt.Get()
 	return toSerialize, nil
 }
 
@@ -484,6 +513,7 @@ func (o *ResponseAgentListDataInner) UnmarshalJSON(data []byte) (err error) {
 		"created_by",
 		"created_at",
 		"updated_at",
+		"archived_at",
 	}
 
 	allProperties := make(map[string]interface{})
