@@ -19,12 +19,13 @@ Name | Type | Description | Notes
 **CreatedBy** | **string** |  | 
 **CreatedAt** | **string** |  | 
 **UpdatedAt** | **string** |  | 
+**ArchivedAt** | **NullableString** |  | 
 
 ## Methods
 
 ### NewResponseAgent
 
-`func NewResponseAgent(id string, type_ string, version int64, name string, description NullableString, system NullableString, model ResponseAgentListDataInnerModel, tools []interface{}, mcpServers []interface{}, skills []ResponseAgentListDataInnerSkillsInner, workspaceAgentsMd bool, contextManagement []interface{}, createdBy string, createdAt string, updatedAt string, ) *ResponseAgent`
+`func NewResponseAgent(id string, type_ string, version int64, name string, description NullableString, system NullableString, model ResponseAgentListDataInnerModel, tools []interface{}, mcpServers []interface{}, skills []ResponseAgentListDataInnerSkillsInner, workspaceAgentsMd bool, contextManagement []interface{}, createdBy string, createdAt string, updatedAt string, archivedAt NullableString, ) *ResponseAgent`
 
 NewResponseAgent instantiates a new ResponseAgent object
 This constructor will assign default values to properties that have it defined,
@@ -359,6 +360,36 @@ and a boolean to check if the value has been set.
 SetUpdatedAt sets UpdatedAt field to given value.
 
 
+### GetArchivedAt
+
+`func (o *ResponseAgent) GetArchivedAt() string`
+
+GetArchivedAt returns the ArchivedAt field if non-nil, zero value otherwise.
+
+### GetArchivedAtOk
+
+`func (o *ResponseAgent) GetArchivedAtOk() (*string, bool)`
+
+GetArchivedAtOk returns a tuple with the ArchivedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetArchivedAt
+
+`func (o *ResponseAgent) SetArchivedAt(v string)`
+
+SetArchivedAt sets ArchivedAt field to given value.
+
+
+### SetArchivedAtNil
+
+`func (o *ResponseAgent) SetArchivedAtNil(b bool)`
+
+ SetArchivedAtNil sets the value for ArchivedAt to be an explicit nil
+
+### UnsetArchivedAt
+`func (o *ResponseAgent) UnsetArchivedAt()`
+
+UnsetArchivedAt ensures that no value is present for ArchivedAt, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

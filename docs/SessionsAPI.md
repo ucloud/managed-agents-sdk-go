@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**AddSessionResource**](SessionsAPI.md#AddSessionResource) | **Post** /v1/sessions/{id}/resources | 挂载文件到 Session
 [**CancelSessionTask**](SessionsAPI.md#CancelSessionTask) | **Post** /v1/sessions/{id}/tasks/{task_id}/cancel | 停止后台任务
 [**CreateSession**](SessionsAPI.md#CreateSession) | **Post** /v1/sessions | 创建 Session
+[**DeleteSession**](SessionsAPI.md#DeleteSession) | **Delete** /v1/sessions/{id} | 删除 Session
 [**GetSession**](SessionsAPI.md#GetSession) | **Get** /v1/sessions/{id} | 查询 Session 详情
 [**GetSessionTask**](SessionsAPI.md#GetSessionTask) | **Get** /v1/sessions/{id}/tasks/{task_id} | 查询后台任务
 [**GetSessionUsage**](SessionsAPI.md#GetSessionUsage) | **Get** /v1/sessions/{id}/usage | 查询 Session 用量
@@ -230,6 +231,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteSession
+
+> ResponseSessionDeleted DeleteSession(ctx, id).IdempotencyKey(idempotencyKey).Execute()
+
+删除 Session
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/ucloud/managed-agents-sdk-go/api"
+)
+
+func main() {
+	id := "id_example" // string | 
+	idempotencyKey := "idempotencyKey_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SessionsAPI.DeleteSession(context.Background(), id).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SessionsAPI.DeleteSession``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSession`: ResponseSessionDeleted
+	fmt.Fprintf(os.Stdout, "Response from `SessionsAPI.DeleteSession`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSessionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **idempotencyKey** | **string** |  | 
+
+### Return type
+
+[**ResponseSessionDeleted**](ResponseSessionDeleted.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
