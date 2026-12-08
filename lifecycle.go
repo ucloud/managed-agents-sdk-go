@@ -83,28 +83,74 @@ func eventHead(event api.SessionEvent) (string, string, error) {
 	}
 	return head.ID, processed, err
 }
-func (c *Client) Follow(ctx context.Context, session string, reconnects int) iter.Seq2[api.SessionEvent, error] {
+
+// DefaultMaxSeen is the number of distinct events one Follow call accepts unless WithMaxSeen is given.
+const DefaultMaxSeen = 100_000
+
+// FollowOption configures one Follow call.
+type FollowOption func(*followOptions)
+type followOptions struct{ maxSeen int }
+
+// WithMaxSeen limits the distinct event IDs remembered by one Follow call, across history, live events and
+// reconnects. It must be at least 1. Memory grows with the number of events, not their size.
+func WithMaxSeen(n int) FollowOption { return func(o *followOptions) { o.maxSeen = n } }
+
+// EventMergeLimitError reports that Follow met more than MaxSeen distinct events. It is a local limit, not a
+// transport failure. The event that hit the limit was not delivered.
+type EventMergeLimitError struct {
+	SessionID string
+	MaxSeen   int
+	// LastEventID is the last event delivered to the caller. It is for diagnosis, not a resume position.
+	LastEventID string
+}
+
+func (e *EventMergeLimitError) Error() string {
+	return fmt.Sprintf("event merge limit exceeded: session %s has more than %d distinct events; call Follow again with a larger WithMaxSeen (it reads history from the start) and skip handled events", e.SessionID, e.MaxSeen)
+}
+
+// Follow subscribes to the live stream, reads the history, then delivers live events. A lost connection is
+// reopened at most reconnects times. Each event is delivered once, and once more when its processed_at is set.
+//
+// To remove duplicates, Follow remembers the ID of every event and whether processed_at was set, for at most
+// DefaultMaxSeen distinct events per call; WithMaxSeen changes the limit. History, live events and reconnects
+// count together. Repeated IDs and processed_at updates do not count again.
+//
+// The first event beyond the limit ends the iteration with an *EventMergeLimitError, without reconnecting.
+// There is no resume position: call Follow again with a larger WithMaxSeen, which reads the history from the
+// start, and skip what you already handled by event ID and whether processed_at was set.
+func (c *Client) Follow(ctx context.Context, session string, reconnects int, opts ...FollowOption) iter.Seq2[api.SessionEvent, error] {
 	return func(yield func(api.SessionEvent, error) bool) {
 		if reconnects < 0 {
 			yield(api.SessionEvent{}, fmt.Errorf("reconnects must be nonnegative"))
 			return
 		}
-		seen := map[string]string{}
+		o := followOptions{maxSeen: DefaultMaxSeen}
+		for _, opt := range opts {
+			opt(&o)
+		}
+		if o.maxSeen < 1 {
+			yield(api.SessionEvent{}, fmt.Errorf("max seen must be at least 1"))
+			return
+		}
+		seen := map[string]bool{} // event ID -> whether processed_at was set
+		last := ""
 		emit := func(event api.SessionEvent) bool {
-			id, processed, err := eventHead(event)
+			id, processedAt, err := eventHead(event)
 			if err != nil {
 				yield(event, err)
 				return false
 			}
+			processed := processedAt != ""
 			old, ok := seen[id]
-			if ok && (old != "" || processed == "") {
+			if ok && (old || !processed) {
 				return true
 			}
-			if !ok && len(seen) >= 10000 {
-				yield(event, fmt.Errorf("event merge limit exceeded"))
+			if !ok && len(seen) >= o.maxSeen {
+				yield(api.SessionEvent{}, &EventMergeLimitError{SessionID: session, MaxSeen: o.maxSeen, LastEventID: last})
 				return false
 			}
 			seen[id] = processed
+			last = id
 			return yield(event, nil)
 		}
 		for attempt := 0; attempt <= reconnects; attempt++ {

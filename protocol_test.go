@@ -7,14 +7,18 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
+	"fmt"
 	sdk "github.com/ucloud/managed-agents-sdk-go"
 	api "github.com/ucloud/managed-agents-sdk-go/api"
 	"io"
+	"iter"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -157,6 +161,240 @@ func TestStreamFirstMergeAndReconnect(t *testing.T) {
 	}
 	if count != 2 || errs != 1 || strings.Join(order, ",") != "stream,history,stream,history" {
 		t.Fatalf("%d %d %v", count, errs, order)
+	}
+}
+
+// numbered returns the JSON of events e<from> to e<to-1>, not yet processed.
+func numbered(from, to int) []string {
+	out := make([]string, 0, to-from)
+	for i := from; i < to; i++ {
+		out = append(out, strings.Replace(event, "evt_1", fmt.Sprintf("e%d", i), 1))
+	}
+	return out
+}
+
+// followClient serves the given history and live events; every stream ends after its last live event.
+func followClient(t *testing.T, history, live []string) *sdk.Client {
+	c, _ := newClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/stream") {
+			w.Header().Set("Content-Type", "text/event-stream")
+			for _, value := range live {
+				io.WriteString(w, frame(value))
+			}
+		} else {
+			io.WriteString(w, `{"data":[`+strings.Join(history, ",")+`],"next_page":null}`)
+		}
+	})
+	return c
+}
+
+// collect returns the delivered event IDs, with "+" after the ID of a processed event, and the final error.
+func collect(t *testing.T, events iter.Seq2[api.SessionEvent, error]) (ids []string, last error) {
+	t.Helper()
+	for item, err := range events {
+		if last != nil {
+			t.Fatal("iteration continued after an error")
+		}
+		if err != nil {
+			if item.GetActualInstance() != nil {
+				t.Error("an error came with an event")
+			}
+			last = err
+			continue
+		}
+		message := item.GetActualInstance().(interface {
+			GetId() string
+			GetProcessedAt() string
+		})
+		id := message.GetId()
+		if message.GetProcessedAt() != "" {
+			id += "+"
+		}
+		ids = append(ids, id)
+	}
+	return ids, last
+}
+
+// checkNumbered fails unless ids are exactly e0 to e<count-1>.
+func checkNumbered(t *testing.T, ids []string, count int) {
+	t.Helper()
+	if len(ids) != count {
+		t.Fatalf("delivered %d events, want %d", len(ids), count)
+	}
+	for i, id := range ids {
+		if id != fmt.Sprintf("e%d", i) {
+			t.Fatalf("event %d is %s", i, id)
+		}
+	}
+}
+func TestFollowDefaultLimitAllowsLongSessions(t *testing.T) {
+	all := numbered(0, 10001)
+	for name, split := range map[string]int{"history": len(all), "live": 0} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			ids, err := collect(t, followClient(t, all[:split], all[split:]).Follow(context.Background(), "s", 0))
+			if err == nil || err.Error() != "SSE connection ended" {
+				t.Errorf("want the end of the stream, got: %v", err)
+			}
+			checkNumbered(t, ids, len(all))
+		})
+	}
+}
+func TestFollowExplicitLimitBoundary(t *testing.T) {
+	const limit = 10000
+	all := numbered(0, limit+1)
+	// The first `history` events come from history, the others from the live stream.
+	for _, x := range []struct{ count, history int }{
+		{limit - 1, limit / 2}, {limit, limit / 2}, {limit + 1, limit + 1}, {limit + 1, 0},
+	} {
+		t.Run(fmt.Sprintf("%d events, %d from history", x.count, x.history), func(t *testing.T) {
+			t.Parallel()
+			c := followClient(t, all[:x.history], all[x.history:x.count])
+			ids, err := collect(t, c.Follow(context.Background(), "s", 0, sdk.WithMaxSeen(limit)))
+			checkNumbered(t, ids, min(x.count, limit))
+			var exceeded *sdk.EventMergeLimitError
+			if x.count <= limit {
+				if err == nil || err.Error() != "SSE connection ended" {
+					t.Fatalf("want the end of the stream, got: %v", err)
+				}
+			} else if !errors.As(err, &exceeded) {
+				t.Fatalf("want the limit error, got: %v", err)
+			} else if *exceeded != (sdk.EventMergeLimitError{SessionID: "s", MaxSeen: limit, LastEventID: "e9999"}) {
+				t.Fatalf("%+v", *exceeded)
+			}
+		})
+	}
+}
+func processed(value string) string {
+	return strings.Replace(value, `"processed_at":null`, `"processed_at":"2026-11-30T00:00:00Z"`, 1)
+}
+func TestFollowLimitCountsDistinctEvents(t *testing.T) {
+	e := numbered(0, 4)
+	// Both connections serve the same events, so reconnecting must not count them again.
+	c := followClient(t, []string{e[0], e[0], e[1]}, []string{e[1], processed(e[0]), processed(e[0]), e[0], e[2], processed(e[2])})
+	ids, err := collect(t, c.Follow(context.Background(), "s", 1, sdk.WithMaxSeen(3)))
+	if strings.Join(ids, ",") != "e0,e1,e0+,e2,e2+" || err == nil || err.Error() != "SSE connection ended" {
+		t.Fatal(ids, err)
+	}
+	// LastEventID is the last delivery, here an update of an older event.
+	c = followClient(t, e[:3], []string{processed(e[0]), e[1], e[3]})
+	ids, err = collect(t, c.Follow(context.Background(), "s", 1, sdk.WithMaxSeen(3)))
+	var exceeded *sdk.EventMergeLimitError
+	if strings.Join(ids, ",") != "e0,e1,e2,e0+" || !errors.As(err, &exceeded) || exceeded.LastEventID != "e0" {
+		t.Fatal(ids, err)
+	}
+}
+func TestFollowLimitClosesStreamWithoutReconnect(t *testing.T) {
+	e := numbered(0, 4)
+	for name, split := range map[string]int{"history": 4, "live": 1} {
+		t.Run(name, func(t *testing.T) {
+			var streams atomic.Int32
+			closed := make(chan struct{}, 4)
+			c, _ := newClient(t, func(w http.ResponseWriter, r *http.Request) {
+				if !strings.HasSuffix(r.URL.Path, "/stream") {
+					io.WriteString(w, `{"data":[`+strings.Join(e[:split], ",")+`],"next_page":null}`)
+					return
+				}
+				streams.Add(1)
+				w.Header().Set("Content-Type", "text/event-stream")
+				for _, value := range e[split:] {
+					io.WriteString(w, frame(value))
+				}
+				w.(http.Flusher).Flush()
+				<-r.Context().Done()
+				closed <- struct{}{}
+			})
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			ids, err := collect(t, c.Follow(ctx, "s", 3, sdk.WithMaxSeen(3)))
+			checkNumbered(t, ids, 3)
+			var exceeded *sdk.EventMergeLimitError
+			if !errors.As(err, &exceeded) {
+				t.Fatal(err)
+			}
+			for _, part := range []string{"more than 3 ", "WithMaxSeen", "from the start"} {
+				if !strings.HasPrefix(err.Error(), "event merge limit exceeded") || !strings.Contains(err.Error(), part) {
+					t.Fatalf("message without %q: %v", part, err)
+				}
+			}
+			select {
+			case <-closed:
+			case <-time.After(5 * time.Second):
+				t.Fatal("stream left open")
+			}
+			if streams.Load() != 1 {
+				t.Fatalf("opened %d streams", streams.Load())
+			}
+		})
+	}
+}
+func TestFollowLimitErrorIsDistinct(t *testing.T) {
+	var exceeded *sdk.EventMergeLimitError
+	var protocol *api.StreamProtocolError
+	e := numbered(0, 2)
+	_, err := collect(t, followClient(t, e, nil).Follow(context.Background(), "s", 0, sdk.WithMaxSeen(1)))
+	if !errors.As(err, &exceeded) || errors.As(err, &protocol) || errors.Is(err, context.Canceled) {
+		t.Fatalf("limit: %v", err)
+	}
+	_, err = collect(t, followClient(t, e, nil).Follow(context.Background(), "s", 0))
+	if err == nil || errors.As(err, &exceeded) {
+		t.Fatalf("lost connection: %v", err)
+	}
+	_, err = collect(t, followClient(t, e, []string{"nope"}).Follow(context.Background(), "s", 0))
+	if !errors.As(err, &protocol) || errors.As(err, &exceeded) {
+		t.Fatalf("malformed event: %v", err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	for _, err = range followClient(t, e, nil).Follow(ctx, "s", 3) {
+		cancel()
+	}
+	if !errors.Is(err, context.Canceled) || errors.As(err, &exceeded) {
+		t.Fatalf("cancelled: %v", err)
+	}
+}
+func TestFollowRejectsInvalidLimitsWithoutRequests(t *testing.T) {
+	var requests atomic.Int32
+	c, _ := newClient(t, func(w http.ResponseWriter, r *http.Request) { requests.Add(1) })
+	for _, events := range []iter.Seq2[api.SessionEvent, error]{
+		c.Follow(context.Background(), "s", 0, sdk.WithMaxSeen(0)),
+		c.Follow(context.Background(), "s", 0, sdk.WithMaxSeen(-1)),
+		c.Follow(context.Background(), "s", -1),
+	} {
+		ids, err := collect(t, events)
+		var exceeded *sdk.EventMergeLimitError
+		if len(ids) != 0 || err == nil || errors.As(err, &exceeded) {
+			t.Fatal(ids, err)
+		}
+	}
+	if requests.Load() != 0 {
+		t.Fatalf("sent %d requests", requests.Load())
+	}
+}
+
+// The recovery described in README.md: follow again with a larger limit and skip handled (ID, processed) pairs.
+func TestFollowRecoversWithLargerLimit(t *testing.T) {
+	e := numbered(0, 9)
+	c := followClient(t, e[:5], append([]string{processed(e[0])}, e[5:]...))
+	var got []string
+	handled := map[string]bool{}
+	calls := 0
+	for maxSeen := 2; ; calls++ {
+		ids, err := collect(t, c.Follow(context.Background(), "s", 0, sdk.WithMaxSeen(maxSeen)))
+		for _, id := range ids {
+			if !handled[id] {
+				handled[id] = true
+				got = append(got, id)
+			}
+		}
+		var exceeded *sdk.EventMergeLimitError
+		if !errors.As(err, &exceeded) {
+			break
+		}
+		maxSeen = exceeded.MaxSeen * 2
+	}
+	if strings.Join(got, ",") != "e0,e1,e2,e3,e4,e0+,e5,e6,e7,e8" || calls != 3 {
+		t.Fatal(got, calls)
 	}
 }
 func TestMalformedStreamDoesNotReconnect(t *testing.T) {
