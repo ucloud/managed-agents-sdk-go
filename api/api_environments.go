@@ -761,6 +761,9 @@ type ApiListEnvironmentsRequest struct {
 	limit *int64
 	page *string
 	archived *string
+	offset *int64
+	q *string
+	order *string
 }
 
 func (r ApiListEnvironmentsRequest) Limit(limit int64) ApiListEnvironmentsRequest {
@@ -775,6 +778,21 @@ func (r ApiListEnvironmentsRequest) Page(page string) ApiListEnvironmentsRequest
 
 func (r ApiListEnvironmentsRequest) Archived(archived string) ApiListEnvironmentsRequest {
 	r.archived = &archived
+	return r
+}
+
+func (r ApiListEnvironmentsRequest) Offset(offset int64) ApiListEnvironmentsRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiListEnvironmentsRequest) Q(q string) ApiListEnvironmentsRequest {
+	r.q = &q
+	return r
+}
+
+func (r ApiListEnvironmentsRequest) Order(order string) ApiListEnvironmentsRequest {
+	r.order = &order
 	return r
 }
 
@@ -834,6 +852,15 @@ func (a *EnvironmentsAPIService) ListEnvironmentsExecute(r ApiListEnvironmentsRe
 		var defaultValue string = "false"
 		parameterAddToHeaderOrQuery(localVarQueryParams, "archived", defaultValue, "form", "")
 		r.archived = &defaultValue
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Data** | [**[]ResponseSkillListDataInner**](ResponseSkillListDataInner.md) |  | 
 **NextPage** | **NullableString** |  | 
+**TotalCount** | **int64** |  | 
 
 ## Methods
 
 ### NewResponseSkillList
 
-`func NewResponseSkillList(data []ResponseSkillListDataInner, nextPage NullableString, ) *ResponseSkillList`
+`func NewResponseSkillList(data []ResponseSkillListDataInner, nextPage NullableString, totalCount int64, ) *ResponseSkillList`
 
 NewResponseSkillList instantiates a new ResponseSkillList object
 This constructor will assign default values to properties that have it defined,
@@ -76,6 +77,26 @@ SetNextPage sets NextPage field to given value.
 `func (o *ResponseSkillList) UnsetNextPage()`
 
 UnsetNextPage ensures that no value is present for NextPage, not even an explicit nil
+### GetTotalCount
+
+`func (o *ResponseSkillList) GetTotalCount() int64`
+
+GetTotalCount returns the TotalCount field if non-nil, zero value otherwise.
+
+### GetTotalCountOk
+
+`func (o *ResponseSkillList) GetTotalCountOk() (*int64, bool)`
+
+GetTotalCountOk returns a tuple with the TotalCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalCount
+
+`func (o *ResponseSkillList) SetTotalCount(v int64)`
+
+SetTotalCount sets TotalCount field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
