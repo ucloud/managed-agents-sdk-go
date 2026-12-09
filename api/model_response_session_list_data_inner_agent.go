@@ -22,6 +22,16 @@ var _ MappedNullable = &ResponseSessionListDataInnerAgent{}
 type ResponseSessionListDataInnerAgent struct {
 	Id string `json:"id"`
 	Version int64 `json:"version"`
+	Type *string `json:"type,omitempty"`
+	Name *string `json:"name,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	System NullableString `json:"system,omitempty"`
+	Model *ResponseSessionListDataInnerAgentModel `json:"model,omitempty"`
+	Tools []interface{} `json:"tools,omitempty"`
+	McpServers []interface{} `json:"mcp_servers,omitempty"`
+	Skills []ResponseSessionListDataInnerAgentSkillsInner `json:"skills,omitempty"`
+	WorkspaceAgentsMd *bool `json:"workspace_agents_md,omitempty"`
+	ContextManagement []interface{} `json:"context_management,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,6 +104,346 @@ func (o *ResponseSessionListDataInnerAgent) SetVersion(v int64) {
 	o.Version = v
 }
 
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *ResponseSessionListDataInnerAgent) SetType(v string) {
+	o.Type = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetName() string {
+	if o == nil || IsNil(o.Name) {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *ResponseSessionListDataInnerAgent) SetName(v string) {
+	o.Name = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ResponseSessionListDataInnerAgent) GetDescription() string {
+	if o == nil || IsNil(o.Description.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ResponseSessionListDataInnerAgent) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *ResponseSessionListDataInnerAgent) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *ResponseSessionListDataInnerAgent) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *ResponseSessionListDataInnerAgent) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetSystem returns the System field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ResponseSessionListDataInnerAgent) GetSystem() string {
+	if o == nil || IsNil(o.System.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.System.Get()
+}
+
+// GetSystemOk returns a tuple with the System field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ResponseSessionListDataInnerAgent) GetSystemOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.System.Get(), o.System.IsSet()
+}
+
+// HasSystem returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasSystem() bool {
+	if o != nil && o.System.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSystem gets a reference to the given NullableString and assigns it to the System field.
+func (o *ResponseSessionListDataInnerAgent) SetSystem(v string) {
+	o.System.Set(&v)
+}
+// SetSystemNil sets the value for System to be an explicit nil
+func (o *ResponseSessionListDataInnerAgent) SetSystemNil() {
+	o.System.Set(nil)
+}
+
+// UnsetSystem ensures that no value is present for System, not even an explicit nil
+func (o *ResponseSessionListDataInnerAgent) UnsetSystem() {
+	o.System.Unset()
+}
+
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetModel() ResponseSessionListDataInnerAgentModel {
+	if o == nil || IsNil(o.Model) {
+		var ret ResponseSessionListDataInnerAgentModel
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetModelOk() (*ResponseSessionListDataInnerAgentModel, bool) {
+	if o == nil || IsNil(o.Model) {
+		return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given ResponseSessionListDataInnerAgentModel and assigns it to the Model field.
+func (o *ResponseSessionListDataInnerAgent) SetModel(v ResponseSessionListDataInnerAgentModel) {
+	o.Model = &v
+}
+
+// GetTools returns the Tools field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetTools() []interface{} {
+	if o == nil || IsNil(o.Tools) {
+		var ret []interface{}
+		return ret
+	}
+	return o.Tools
+}
+
+// GetToolsOk returns a tuple with the Tools field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetToolsOk() ([]interface{}, bool) {
+	if o == nil || IsNil(o.Tools) {
+		return nil, false
+	}
+	return o.Tools, true
+}
+
+// HasTools returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasTools() bool {
+	if o != nil && !IsNil(o.Tools) {
+		return true
+	}
+
+	return false
+}
+
+// SetTools gets a reference to the given []interface{} and assigns it to the Tools field.
+func (o *ResponseSessionListDataInnerAgent) SetTools(v []interface{}) {
+	o.Tools = v
+}
+
+// GetMcpServers returns the McpServers field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetMcpServers() []interface{} {
+	if o == nil || IsNil(o.McpServers) {
+		var ret []interface{}
+		return ret
+	}
+	return o.McpServers
+}
+
+// GetMcpServersOk returns a tuple with the McpServers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetMcpServersOk() ([]interface{}, bool) {
+	if o == nil || IsNil(o.McpServers) {
+		return nil, false
+	}
+	return o.McpServers, true
+}
+
+// HasMcpServers returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasMcpServers() bool {
+	if o != nil && !IsNil(o.McpServers) {
+		return true
+	}
+
+	return false
+}
+
+// SetMcpServers gets a reference to the given []interface{} and assigns it to the McpServers field.
+func (o *ResponseSessionListDataInnerAgent) SetMcpServers(v []interface{}) {
+	o.McpServers = v
+}
+
+// GetSkills returns the Skills field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetSkills() []ResponseSessionListDataInnerAgentSkillsInner {
+	if o == nil || IsNil(o.Skills) {
+		var ret []ResponseSessionListDataInnerAgentSkillsInner
+		return ret
+	}
+	return o.Skills
+}
+
+// GetSkillsOk returns a tuple with the Skills field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetSkillsOk() ([]ResponseSessionListDataInnerAgentSkillsInner, bool) {
+	if o == nil || IsNil(o.Skills) {
+		return nil, false
+	}
+	return o.Skills, true
+}
+
+// HasSkills returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasSkills() bool {
+	if o != nil && !IsNil(o.Skills) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkills gets a reference to the given []ResponseSessionListDataInnerAgentSkillsInner and assigns it to the Skills field.
+func (o *ResponseSessionListDataInnerAgent) SetSkills(v []ResponseSessionListDataInnerAgentSkillsInner) {
+	o.Skills = v
+}
+
+// GetWorkspaceAgentsMd returns the WorkspaceAgentsMd field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetWorkspaceAgentsMd() bool {
+	if o == nil || IsNil(o.WorkspaceAgentsMd) {
+		var ret bool
+		return ret
+	}
+	return *o.WorkspaceAgentsMd
+}
+
+// GetWorkspaceAgentsMdOk returns a tuple with the WorkspaceAgentsMd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetWorkspaceAgentsMdOk() (*bool, bool) {
+	if o == nil || IsNil(o.WorkspaceAgentsMd) {
+		return nil, false
+	}
+	return o.WorkspaceAgentsMd, true
+}
+
+// HasWorkspaceAgentsMd returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasWorkspaceAgentsMd() bool {
+	if o != nil && !IsNil(o.WorkspaceAgentsMd) {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkspaceAgentsMd gets a reference to the given bool and assigns it to the WorkspaceAgentsMd field.
+func (o *ResponseSessionListDataInnerAgent) SetWorkspaceAgentsMd(v bool) {
+	o.WorkspaceAgentsMd = &v
+}
+
+// GetContextManagement returns the ContextManagement field value if set, zero value otherwise.
+func (o *ResponseSessionListDataInnerAgent) GetContextManagement() []interface{} {
+	if o == nil || IsNil(o.ContextManagement) {
+		var ret []interface{}
+		return ret
+	}
+	return o.ContextManagement
+}
+
+// GetContextManagementOk returns a tuple with the ContextManagement field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ResponseSessionListDataInnerAgent) GetContextManagementOk() ([]interface{}, bool) {
+	if o == nil || IsNil(o.ContextManagement) {
+		return nil, false
+	}
+	return o.ContextManagement, true
+}
+
+// HasContextManagement returns a boolean if a field has been set.
+func (o *ResponseSessionListDataInnerAgent) HasContextManagement() bool {
+	if o != nil && !IsNil(o.ContextManagement) {
+		return true
+	}
+
+	return false
+}
+
+// SetContextManagement gets a reference to the given []interface{} and assigns it to the ContextManagement field.
+func (o *ResponseSessionListDataInnerAgent) SetContextManagement(v []interface{}) {
+	o.ContextManagement = v
+}
+
 func (o ResponseSessionListDataInnerAgent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +456,36 @@ func (o ResponseSessionListDataInnerAgent) ToMap() (map[string]interface{}, erro
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["version"] = o.Version
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.System.IsSet() {
+		toSerialize["system"] = o.System.Get()
+	}
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
+	}
+	if !IsNil(o.Tools) {
+		toSerialize["tools"] = o.Tools
+	}
+	if !IsNil(o.McpServers) {
+		toSerialize["mcp_servers"] = o.McpServers
+	}
+	if !IsNil(o.Skills) {
+		toSerialize["skills"] = o.Skills
+	}
+	if !IsNil(o.WorkspaceAgentsMd) {
+		toSerialize["workspace_agents_md"] = o.WorkspaceAgentsMd
+	}
+	if !IsNil(o.ContextManagement) {
+		toSerialize["context_management"] = o.ContextManagement
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,6 +532,16 @@ func (o *ResponseSessionListDataInnerAgent) UnmarshalJSON(data []byte) (err erro
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "version")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "system")
+		delete(additionalProperties, "model")
+		delete(additionalProperties, "tools")
+		delete(additionalProperties, "mcp_servers")
+		delete(additionalProperties, "skills")
+		delete(additionalProperties, "workspace_agents_md")
+		delete(additionalProperties, "context_management")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -109,6 +109,7 @@ api/model_request_storage_binding_credentials.go
 api/model_request_upload_create.go
 api/model_request_vault_create.go
 api/model_response_agent.go
+api/model_response_agent_deleted.go
 api/model_response_agent_list.go
 api/model_response_agent_list_data_inner.go
 api/model_response_agent_list_data_inner_model.go
@@ -153,9 +154,12 @@ api/model_response_model_list_data_inner.go
 api/model_response_model_list_data_inner_pricing_inner.go
 api/model_response_model_list_data_inner_pricing_inner_rates_inner.go
 api/model_response_session.go
+api/model_response_session_deleted.go
 api/model_response_session_list.go
 api/model_response_session_list_data_inner.go
 api/model_response_session_list_data_inner_agent.go
+api/model_response_session_list_data_inner_agent_model.go
+api/model_response_session_list_data_inner_agent_skills_inner.go
 api/model_response_session_list_data_inner_environment.go
 api/model_response_session_list_data_inner_environment_last_error_details.go
 api/model_response_session_list_data_inner_environment_last_error_details_initialization.go
@@ -328,6 +332,7 @@ docs/RequestStorageBindingCredentials.md
 docs/RequestUploadCreate.md
 docs/RequestVaultCreate.md
 docs/ResponseAgent.md
+docs/ResponseAgentDeleted.md
 docs/ResponseAgentList.md
 docs/ResponseAgentListDataInner.md
 docs/ResponseAgentListDataInnerModel.md
@@ -372,9 +377,12 @@ docs/ResponseModelListDataInner.md
 docs/ResponseModelListDataInnerPricingInner.md
 docs/ResponseModelListDataInnerPricingInnerRatesInner.md
 docs/ResponseSession.md
+docs/ResponseSessionDeleted.md
 docs/ResponseSessionList.md
 docs/ResponseSessionListDataInner.md
 docs/ResponseSessionListDataInnerAgent.md
+docs/ResponseSessionListDataInnerAgentModel.md
+docs/ResponseSessionListDataInnerAgentSkillsInner.md
 docs/ResponseSessionListDataInnerEnvironment.md
 docs/ResponseSessionListDataInnerEnvironmentLastErrorDetails.md
 docs/ResponseSessionListDataInnerEnvironmentLastErrorDetailsInitialization.md

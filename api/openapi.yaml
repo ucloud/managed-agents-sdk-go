@@ -9,6 +9,255 @@ servers:
 security:
 - ApiKey: []
 paths:
+  /v1/agents/{id}:
+    delete:
+      description: DELETE /v1/agents/:id：删除 Agent。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/delete-agent-api
+      operationId: deleteAgent
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          $ref: "#/components/schemas/IdempotencyKey"
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_agentDeleted"
+          description: 删除 Agent
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_CONFLICT
+          - IDEMPOTENCY_CONFLICT
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 删除 Agent
+      tags:
+      - agents
+      x-mvpp-scopes:
+      - agent:write
+    get:
+      description: GET /v1/agents/:id：读取 Agent 的最新版本或指定版本。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/get-agent-api
+      operationId: getAgent
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: true
+        in: query
+        name: version
+        required: false
+        schema:
+          maximum: 9999999999
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_agent"
+          description: 查询 Agent 详情
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_ARGUMENT
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 查询 Agent 详情
+      tags:
+      - agents
+      x-mvpp-scopes:
+      - agent:read
+    post:
+      description: POST /v1/agents/:id：修改配置并生成新版本。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/update-agent-api
+      operationId: updateAgent
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          $ref: "#/components/schemas/IdempotencyKey"
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Request_agentUpdate"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_agent"
+          description: 更新 Agent
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_ARGUMENT
+          - INVALID_REFERENCE
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - VERSION_CONFLICT
+          - RESOURCE_CONFLICT
+          - IDEMPOTENCY_CONFLICT
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 更新 Agent
+      tags:
+      - agents
+      x-mvpp-scopes:
+      - agent:write
   /v1/environments/{id}:
     delete:
       description: DELETE /v1/environments/:id：删除你创建的环境。
@@ -288,6 +537,161 @@ paths:
       - files
       x-mvpp-scopes:
       - file:read
+  /v1/sessions/{id}:
+    delete:
+      description: DELETE /v1/sessions/:id：删除已归档的 Session。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/delete-session-api
+      operationId: deleteSession
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          $ref: "#/components/schemas/IdempotencyKey"
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_sessionDeleted"
+          description: 删除 Session
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_CONFLICT
+          - IDEMPOTENCY_CONFLICT
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_EXPIRED
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 删除 Session
+      tags:
+      - sessions
+      x-mvpp-scopes:
+      - session:write
+    get:
+      description: GET /v1/sessions/:id：读取一个 Session 及其环境状态。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/get-session-api
+      operationId: getSession
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_session"
+          description: 查询 Session 详情
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_EXPIRED
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 查询 Session 详情
+      tags:
+      - sessions
+      x-mvpp-scopes:
+      - session:read
   /v1/skills/{id}:
     delete:
       description: DELETE /v1/skills/:id：删除自定义 Skill。
@@ -1112,6 +1516,18 @@ paths:
           - desc
           type: string
         style: form
+      - explode: true
+        in: query
+        name: archived
+        required: false
+        schema:
+          default: "false"
+          enum:
+          - "false"
+          - "true"
+          - all
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -1245,177 +1661,6 @@ paths:
                 $ref: "#/components/schemas/Error"
           description: 其他 Managed Agents API 错误
       summary: 创建 Agent
-      tags:
-      - agents
-      x-mvpp-scopes:
-      - agent:write
-  /v1/agents/{id}:
-    get:
-      description: GET /v1/agents/:id：读取 Agent 的最新版本或指定版本。
-      externalDocs:
-        url: https://console.amanager.cn/console/#/api-reference/get-agent-api
-      operationId: getAgent
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-        style: simple
-      - explode: true
-        in: query
-        name: version
-        required: false
-        schema:
-          maximum: 9999999999
-          minimum: 1
-          type: integer
-        style: form
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Response_agent"
-          description: 查询 Agent 详情
-          headers:
-            request-id:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - INVALID_ARGUMENT
-        "401":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - INVALID_API_KEY
-        "403":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - PERMISSION_DENIED
-        "404":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - RESOURCE_NOT_FOUND
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: 其他 Managed Agents API 错误
-      summary: 查询 Agent 详情
-      tags:
-      - agents
-      x-mvpp-scopes:
-      - agent:read
-    post:
-      description: POST /v1/agents/:id：修改配置并生成新版本。
-      externalDocs:
-        url: https://console.amanager.cn/console/#/api-reference/update-agent-api
-      operationId: updateAgent
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-        style: simple
-      - explode: false
-        in: header
-        name: Idempotency-Key
-        required: false
-        schema:
-          $ref: "#/components/schemas/IdempotencyKey"
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/Request_agentUpdate"
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Response_agent"
-          description: 更新 Agent
-          headers:
-            request-id:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - INVALID_ARGUMENT
-          - INVALID_REFERENCE
-        "401":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - INVALID_API_KEY
-        "403":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - PERMISSION_DENIED
-        "404":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - RESOURCE_NOT_FOUND
-        "409":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - VERSION_CONFLICT
-          - IDEMPOTENCY_CONFLICT
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: 其他 Managed Agents API 错误
-      summary: 更新 Agent
       tags:
       - agents
       x-mvpp-scopes:
@@ -2419,6 +2664,7 @@ paths:
           x-mvpp-error-codes:
           - IDEMPOTENCY_CONFLICT
           - ENVIRONMENT_UNAVAILABLE
+          - RESOURCE_CONFLICT
         "429":
           content:
             application/json:
@@ -2440,76 +2686,6 @@ paths:
       - session:write
       - agent:read
       - environment:read
-  /v1/sessions/{id}:
-    get:
-      description: GET /v1/sessions/:id：读取一个 Session 及其环境状态。
-      externalDocs:
-        url: https://console.amanager.cn/console/#/api-reference/get-session-api
-      operationId: getSession
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Response_session"
-          description: 查询 Session 详情
-          headers:
-            request-id:
-              explode: false
-              schema:
-                type: string
-              style: simple
-        "401":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - INVALID_API_KEY
-        "403":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - PERMISSION_DENIED
-        "404":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - RESOURCE_NOT_FOUND
-        "410":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: Managed Agents API 错误
-          x-mvpp-error-codes:
-          - RESOURCE_EXPIRED
-        default:
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-          description: 其他 Managed Agents API 错误
-      summary: 查询 Session 详情
-      tags:
-      - sessions
-      x-mvpp-scopes:
-      - session:read
   /v1/sessions/{id}/events:
     get:
       description: GET /v1/sessions/:id/events：分页读取持久化的事件历史。
@@ -4919,6 +5095,84 @@ paths:
       - vaults
       x-mvpp-scopes:
       - vault:write
+  /v1/agents/{id}/archive:
+    post:
+      description: POST /v1/agents/:id/archive：归档 Agent。
+      externalDocs:
+        url: https://console.amanager.cn/console/#/api-reference/archive-agent-api
+      operationId: archiveAgent
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          $ref: "#/components/schemas/IdempotencyKey"
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_agent"
+          description: 归档 Agent
+          headers:
+            request-id:
+              explode: false
+              schema:
+                type: string
+              style: simple
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_API_KEY
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - PERMISSION_DENIED
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_NOT_FOUND
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - RESOURCE_CONFLICT
+          - IDEMPOTENCY_CONFLICT
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: 其他 Managed Agents API 错误
+      summary: 归档 Agent
+      tags:
+      - agents
+      x-mvpp-scopes:
+      - agent:write
   /v1/environments/{id}/archive:
     post:
       description: POST /v1/environments/:id/archive：归档你创建的环境。
@@ -6927,6 +7181,21 @@ components:
           default: null
       required:
       - data
+    Response_agentDeleted:
+      additionalProperties: false
+      example:
+        id: id
+        type: agent_deleted
+      properties:
+        id:
+          type: string
+        type:
+          enum:
+          - agent_deleted
+          type: string
+      required:
+      - id
+      - type
     Response_environmentDeleted:
       additionalProperties: false
       example:
@@ -6953,6 +7222,21 @@ components:
         type:
           enum:
           - file_deleted
+          type: string
+      required:
+      - id
+      - type
+    Response_sessionDeleted:
+      additionalProperties: false
+      example:
+        id: id
+        type: session_deleted
+      properties:
+        id:
+          type: string
+        type:
+          enum:
+          - session_deleted
           type: string
       required:
       - id
@@ -7189,6 +7473,7 @@ components:
           created_by: created_by
           created_at: created_at
           updated_at: updated_at
+          archived_at: archived_at
         - id: id
           type: agent
           version: -2147483648
@@ -7217,6 +7502,7 @@ components:
           created_by: created_by
           created_at: created_at
           updated_at: updated_at
+          archived_at: archived_at
         next_page: next_page
         total_count: 2147483647
       properties:
@@ -7267,6 +7553,7 @@ components:
         created_by: created_by
         created_at: created_at
         updated_at: updated_at
+        archived_at: archived_at
       properties:
         id:
           type: string
@@ -7313,7 +7600,11 @@ components:
           type: string
         updated_at:
           type: string
+        archived_at:
+          nullable: true
+          type: string
       required:
+      - archived_at
       - context_management
       - created_at
       - created_by
@@ -7361,6 +7652,7 @@ components:
           created_by: created_by
           created_at: created_at
           updated_at: updated_at
+          archived_at: archived_at
         - id: id
           type: agent
           version: -2147483648
@@ -7389,6 +7681,7 @@ components:
           created_by: created_by
           created_at: created_at
           updated_at: updated_at
+          archived_at: archived_at
         next_page: next_page
       properties:
         data:
@@ -7929,6 +8222,29 @@ components:
           agent:
             id: id
             version: -2147483648
+            type: agent
+            name: name
+            description: description
+            system: system
+            model:
+              id: id
+            tools:
+            - ""
+            - ""
+            mcp_servers:
+            - ""
+            - ""
+            skills:
+            - type: type
+              skill_id: skill_id
+              version: version
+            - type: type
+              skill_id: skill_id
+              version: version
+            workspace_agents_md: true
+            context_management:
+            - ""
+            - ""
           environment_id: environment_id
           title: title
           resources:
@@ -7973,6 +8289,29 @@ components:
           agent:
             id: id
             version: -2147483648
+            type: agent
+            name: name
+            description: description
+            system: system
+            model:
+              id: id
+            tools:
+            - ""
+            - ""
+            mcp_servers:
+            - ""
+            - ""
+            skills:
+            - type: type
+              skill_id: skill_id
+              version: version
+            - type: type
+              skill_id: skill_id
+              version: version
+            workspace_agents_md: true
+            context_management:
+            - ""
+            - ""
           environment_id: environment_id
           title: title
           resources:
@@ -8010,7 +8349,7 @@ components:
                 stderr_tail: stderr_tail
                 truncated: true
         next_page: next_page
-        total_count: 2147483647
+        total_count: -2147483648
       properties:
         data:
           items:
@@ -8039,6 +8378,29 @@ components:
         agent:
           id: id
           version: -2147483648
+          type: agent
+          name: name
+          description: description
+          system: system
+          model:
+            id: id
+          tools:
+          - ""
+          - ""
+          mcp_servers:
+          - ""
+          - ""
+          skills:
+          - type: type
+            skill_id: skill_id
+            version: version
+          - type: type
+            skill_id: skill_id
+            version: version
+          workspace_agents_md: true
+          context_management:
+          - ""
+          - ""
         environment_id: environment_id
         title: title
         resources:
@@ -10177,6 +10539,7 @@ components:
         created_by: created_by
         created_at: created_at
         updated_at: updated_at
+        archived_at: archived_at
       properties:
         id:
           type: string
@@ -10223,7 +10586,11 @@ components:
           type: string
         updated_at:
           type: string
+        archived_at:
+          nullable: true
+          type: string
       required:
+      - archived_at
       - context_management
       - created_at
       - created_by
@@ -10811,11 +11178,60 @@ components:
           type: string
       required:
       - type
+    Response_sessionList_data_inner_agent_model:
+      additionalProperties: {}
+      example:
+        id: id
+      properties:
+        id:
+          type: string
+      required:
+      - id
+    Response_sessionList_data_inner_agent_skills_inner:
+      additionalProperties: {}
+      example:
+        type: type
+        skill_id: skill_id
+        version: version
+      properties:
+        type:
+          type: string
+        skill_id:
+          type: string
+        version:
+          nullable: true
+          type: string
+      required:
+      - skill_id
+      - type
     Response_sessionList_data_inner_agent:
       additionalProperties: {}
       example:
         id: id
         version: -2147483648
+        type: agent
+        name: name
+        description: description
+        system: system
+        model:
+          id: id
+        tools:
+        - ""
+        - ""
+        mcp_servers:
+        - ""
+        - ""
+        skills:
+        - type: type
+          skill_id: skill_id
+          version: version
+        - type: type
+          skill_id: skill_id
+          version: version
+        workspace_agents_md: true
+        context_management:
+        - ""
+        - ""
       properties:
         id:
           type: string
@@ -10823,6 +11239,39 @@ components:
           maximum: 9007199254740991
           minimum: -9007199254740991
           type: integer
+        type:
+          enum:
+          - agent
+          type: string
+        name:
+          type: string
+        description:
+          nullable: true
+          type: string
+        system:
+          nullable: true
+          type: string
+        model:
+          $ref: "#/components/schemas/Response_sessionList_data_inner_agent_model"
+        tools:
+          items: {}
+          type: array
+          default: null
+        mcp_servers:
+          items: {}
+          type: array
+          default: null
+        skills:
+          items:
+            $ref: "#/components/schemas/Response_sessionList_data_inner_agent_skills_inner"
+          type: array
+          default: null
+        workspace_agents_md:
+          type: boolean
+        context_management:
+          items: {}
+          type: array
+          default: null
       required:
       - id
       - version
@@ -10981,6 +11430,29 @@ components:
         agent:
           id: id
           version: -2147483648
+          type: agent
+          name: name
+          description: description
+          system: system
+          model:
+            id: id
+          tools:
+          - ""
+          - ""
+          mcp_servers:
+          - ""
+          - ""
+          skills:
+          - type: type
+            skill_id: skill_id
+            version: version
+          - type: type
+            skill_id: skill_id
+            version: version
+          workspace_agents_md: true
+          context_management:
+          - ""
+          - ""
         environment_id: environment_id
         title: title
         resources:

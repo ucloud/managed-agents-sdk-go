@@ -150,6 +150,7 @@ type operation struct{ method, path string }
 
 var operations = map[string]operation{
  "addSessionResource": {"POST","/v1/sessions/{id}/resources"},
+ "archiveAgent": {"POST","/v1/agents/{id}/archive"},
  "archiveEnvironment": {"POST","/v1/environments/{id}/archive"},
  "cancelSessionTask": {"POST","/v1/sessions/{id}/tasks/{task_id}/cancel"},
  "cancelUpload": {"DELETE","/v1/uploads/{id}"},
@@ -163,9 +164,11 @@ var operations = map[string]operation{
  "createStorageBinding": {"POST","/v1/storage_bindings"},
  "createUpload": {"POST","/v1/uploads"},
  "createVault": {"POST","/v1/vaults"},
+ "deleteAgent": {"DELETE","/v1/agents/{id}"},
  "deleteCredential": {"DELETE","/v1/vaults/{id}/credentials/{cid}"},
  "deleteEnvironment": {"DELETE","/v1/environments/{id}"},
  "deleteFile": {"DELETE","/v1/files/{id}"},
+ "deleteSession": {"DELETE","/v1/sessions/{id}"},
  "deleteSkill": {"DELETE","/v1/skills/{id}"},
  "deleteStorageBinding": {"DELETE","/v1/storage_bindings/{id}"},
  "deleteVault": {"DELETE","/v1/vaults/{id}"},
