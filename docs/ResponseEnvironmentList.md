@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Data** | [**[]ResponseEnvironmentListDataInner**](ResponseEnvironmentListDataInner.md) |  | 
 **NextPage** | **NullableString** |  | 
+**TotalCount** | **int64** |  | 
 
 ## Methods
 
 ### NewResponseEnvironmentList
 
-`func NewResponseEnvironmentList(data []ResponseEnvironmentListDataInner, nextPage NullableString, ) *ResponseEnvironmentList`
+`func NewResponseEnvironmentList(data []ResponseEnvironmentListDataInner, nextPage NullableString, totalCount int64, ) *ResponseEnvironmentList`
 
 NewResponseEnvironmentList instantiates a new ResponseEnvironmentList object
 This constructor will assign default values to properties that have it defined,
@@ -76,6 +77,26 @@ SetNextPage sets NextPage field to given value.
 `func (o *ResponseEnvironmentList) UnsetNextPage()`
 
 UnsetNextPage ensures that no value is present for NextPage, not even an explicit nil
+### GetTotalCount
+
+`func (o *ResponseEnvironmentList) GetTotalCount() int64`
+
+GetTotalCount returns the TotalCount field if non-nil, zero value otherwise.
+
+### GetTotalCountOk
+
+`func (o *ResponseEnvironmentList) GetTotalCountOk() (*int64, bool)`
+
+GetTotalCountOk returns a tuple with the TotalCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalCount
+
+`func (o *ResponseEnvironmentList) SetTotalCount(v int64)`
+
+SetTotalCount sets TotalCount field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

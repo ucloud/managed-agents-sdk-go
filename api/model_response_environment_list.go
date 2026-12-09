@@ -22,6 +22,7 @@ var _ MappedNullable = &ResponseEnvironmentList{}
 type ResponseEnvironmentList struct {
 	Data []ResponseEnvironmentListDataInner `json:"data"`
 	NextPage NullableString `json:"next_page"`
+	TotalCount int64 `json:"total_count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,10 +32,11 @@ type _ResponseEnvironmentList ResponseEnvironmentList
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResponseEnvironmentList(data []ResponseEnvironmentListDataInner, nextPage NullableString) *ResponseEnvironmentList {
+func NewResponseEnvironmentList(data []ResponseEnvironmentListDataInner, nextPage NullableString, totalCount int64) *ResponseEnvironmentList {
 	this := ResponseEnvironmentList{}
 	this.Data = data
 	this.NextPage = nextPage
+	this.TotalCount = totalCount
 	return &this
 }
 
@@ -96,6 +98,30 @@ func (o *ResponseEnvironmentList) SetNextPage(v string) {
 	o.NextPage.Set(&v)
 }
 
+// GetTotalCount returns the TotalCount field value
+func (o *ResponseEnvironmentList) GetTotalCount() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.TotalCount
+}
+
+// GetTotalCountOk returns a tuple with the TotalCount field value
+// and a boolean to check if the value has been set.
+func (o *ResponseEnvironmentList) GetTotalCountOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TotalCount, true
+}
+
+// SetTotalCount sets field value
+func (o *ResponseEnvironmentList) SetTotalCount(v int64) {
+	o.TotalCount = v
+}
+
 func (o ResponseEnvironmentList) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -108,6 +134,7 @@ func (o ResponseEnvironmentList) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["data"] = o.Data
 	toSerialize["next_page"] = o.NextPage.Get()
+	toSerialize["total_count"] = o.TotalCount
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -123,6 +150,7 @@ func (o *ResponseEnvironmentList) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"data",
 		"next_page",
+		"total_count",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -154,6 +182,7 @@ func (o *ResponseEnvironmentList) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "data")
 		delete(additionalProperties, "next_page")
+		delete(additionalProperties, "total_count")
 		o.AdditionalProperties = additionalProperties
 	}
 

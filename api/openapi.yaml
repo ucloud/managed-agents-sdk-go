@@ -1797,6 +1797,34 @@ paths:
           - all
           type: string
         style: form
+      - explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          maximum: 100000
+          minimum: 0
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -3767,6 +3795,24 @@ paths:
           - preset
           type: string
         style: form
+      - explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          maximum: 100000
+          minimum: 0
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -3788,6 +3834,7 @@ paths:
           description: Managed Agents API 错误
           x-mvpp-error-codes:
           - INVALID_ARGUMENT
+          - INVALID_CURSOR
         "401":
           content:
             application/json:
@@ -7738,6 +7785,7 @@ components:
           created_at: created_at
           updated_at: updated_at
         next_page: next_page
+        total_count: 2147483647
       properties:
         data:
           items:
@@ -7747,9 +7795,14 @@ components:
         next_page:
           nullable: true
           type: string
+        total_count:
+          maximum: 9007199254740991
+          minimum: -9007199254740991
+          type: integer
       required:
       - data
       - next_page
+      - total_count
     Response_environment:
       additionalProperties: {}
       example:
@@ -8941,6 +8994,7 @@ components:
           publication_count: -2147483648
           updated_at: updated_at
         next_page: next_page
+        total_count: 2147483647
       properties:
         data:
           items:
@@ -8950,9 +9004,14 @@ components:
         next_page:
           nullable: true
           type: string
+        total_count:
+          maximum: 9007199254740991
+          minimum: -9007199254740991
+          type: integer
       required:
       - data
       - next_page
+      - total_count
     Response_skillDetail:
       additionalProperties: {}
       example:
