@@ -764,6 +764,7 @@ type ApiListEnvironmentsRequest struct {
 	offset *int64
 	q *string
 	order *string
+	isBase *string
 }
 
 func (r ApiListEnvironmentsRequest) Limit(limit int64) ApiListEnvironmentsRequest {
@@ -793,6 +794,11 @@ func (r ApiListEnvironmentsRequest) Q(q string) ApiListEnvironmentsRequest {
 
 func (r ApiListEnvironmentsRequest) Order(order string) ApiListEnvironmentsRequest {
 	r.order = &order
+	return r
+}
+
+func (r ApiListEnvironmentsRequest) IsBase(isBase string) ApiListEnvironmentsRequest {
+	r.isBase = &isBase
 	return r
 }
 
@@ -861,6 +867,9 @@ func (a *EnvironmentsAPIService) ListEnvironmentsExecute(r ApiListEnvironmentsRe
 	}
 	if r.order != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
+	}
+	if r.isBase != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "is_base", r.isBase, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

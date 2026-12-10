@@ -1,6 +1,6 @@
 # Managed Agents Go SDK
 
-Generated preview **v1.0.0-alpha.7**. Breaking redesign; no old root model aliases.
+Generated preview **v1.0.0-alpha.8**. Breaking redesign; no old root model aliases.
 Module: `github.com/ucloud/managed-agents-sdk-go`.
 
 ```go

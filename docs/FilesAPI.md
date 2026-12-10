@@ -356,7 +356,7 @@ Name | Type | Description  | Notes
 
 ## ListFiles
 
-> ResponseFileList ListFiles(ctx).Limit(limit).ScopeId(scopeId).AfterId(afterId).OwnKey(ownKey).Execute()
+> ResponseFileList ListFiles(ctx).Limit(limit).ScopeId(scopeId).AfterId(afterId).OwnKey(ownKey).Offset(offset).Q(q).Order(order).Origin(origin).Execute()
 
 查询文件列表
 
@@ -379,10 +379,14 @@ func main() {
 	scopeId := "scopeId_example" // string |  (optional)
 	afterId := "afterId_example" // string |  (optional)
 	ownKey := "ownKey_example" // string |  (optional) (default to "false")
+	offset := int64(56) // int64 |  (optional)
+	q := "q_example" // string |  (optional)
+	order := "order_example" // string |  (optional)
+	origin := "origin_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.FilesAPI.ListFiles(context.Background()).Limit(limit).ScopeId(scopeId).AfterId(afterId).OwnKey(ownKey).Execute()
+	resp, r, err := apiClient.FilesAPI.ListFiles(context.Background()).Limit(limit).ScopeId(scopeId).AfterId(afterId).OwnKey(ownKey).Offset(offset).Q(q).Order(order).Origin(origin).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FilesAPI.ListFiles``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -407,6 +411,10 @@ Name | Type | Description  | Notes
  **scopeId** | **string** |  | 
  **afterId** | **string** |  | 
  **ownKey** | **string** |  | [default to &quot;false&quot;]
+ **offset** | **int64** |  | 
+ **q** | **string** |  | 
+ **order** | **string** |  | 
+ **origin** | **string** |  | 
 
 ### Return type
 

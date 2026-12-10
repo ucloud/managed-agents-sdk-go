@@ -1825,6 +1825,16 @@ paths:
           - desc
           type: string
         style: form
+      - explode: true
+        in: query
+        name: is_base
+        required: false
+        schema:
+          enum:
+          - "false"
+          - "true"
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -2003,6 +2013,44 @@ paths:
           - "true"
           type: string
         style: form
+      - explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          maximum: 100000
+          minimum: 0
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: origin
+        required: false
+        schema:
+          enum:
+          - upload
+          - artifact
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -2016,6 +2064,14 @@ paths:
               schema:
                 type: string
               style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Managed Agents API 错误
+          x-mvpp-error-codes:
+          - INVALID_ARGUMENT
         "401":
           content:
             application/json:
@@ -3811,6 +3867,16 @@ paths:
         schema:
           maxLength: 200
           minLength: 1
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          enum:
+          - asc
+          - desc
           type: string
         style: form
       responses:
@@ -7935,6 +8001,7 @@ components:
         has_more: true
         first_id: first_id
         last_id: last_id
+        total_count: 2147483647
       properties:
         data:
           items:
@@ -7949,11 +8016,16 @@ components:
         last_id:
           nullable: true
           type: string
+        total_count:
+          maximum: 9007199254740991
+          minimum: -9007199254740991
+          type: integer
       required:
       - data
       - first_id
       - has_more
       - last_id
+      - total_count
     Response_file:
       additionalProperties: {}
       example:
@@ -8013,6 +8085,7 @@ components:
           - upload
           - workcopy
           - artifact
+          - spill
           type: string
         input_event_id:
           nullable: true
@@ -10914,6 +10987,7 @@ components:
           - upload
           - workcopy
           - artifact
+          - spill
           type: string
         input_event_id:
           nullable: true

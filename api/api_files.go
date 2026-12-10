@@ -932,6 +932,10 @@ type ApiListFilesRequest struct {
 	scopeId *string
 	afterId *string
 	ownKey *string
+	offset *int64
+	q *string
+	order *string
+	origin *string
 }
 
 func (r ApiListFilesRequest) Limit(limit int64) ApiListFilesRequest {
@@ -951,6 +955,26 @@ func (r ApiListFilesRequest) AfterId(afterId string) ApiListFilesRequest {
 
 func (r ApiListFilesRequest) OwnKey(ownKey string) ApiListFilesRequest {
 	r.ownKey = &ownKey
+	return r
+}
+
+func (r ApiListFilesRequest) Offset(offset int64) ApiListFilesRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiListFilesRequest) Q(q string) ApiListFilesRequest {
+	r.q = &q
+	return r
+}
+
+func (r ApiListFilesRequest) Order(order string) ApiListFilesRequest {
+	r.order = &order
+	return r
+}
+
+func (r ApiListFilesRequest) Origin(origin string) ApiListFilesRequest {
+	r.origin = &origin
 	return r
 }
 
@@ -1014,6 +1038,18 @@ func (a *FilesAPIService) ListFilesExecute(r ApiListFilesRequest) (*ResponseFile
 		parameterAddToHeaderOrQuery(localVarQueryParams, "own_key", defaultValue, "form", "")
 		r.ownKey = &defaultValue
 	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	}
+	if r.q != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
+	}
+	if r.origin != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "origin", r.origin, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1066,6 +1102,17 @@ func (a *FilesAPIService) ListFilesExecute(r ApiListFilesRequest) (*ResponseFile
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v Error

@@ -24,6 +24,7 @@ type ResponseFileList struct {
 	HasMore bool `json:"has_more"`
 	FirstId NullableString `json:"first_id"`
 	LastId NullableString `json:"last_id"`
+	TotalCount int64 `json:"total_count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,12 +34,13 @@ type _ResponseFileList ResponseFileList
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResponseFileList(data []ResponseFileListDataInner, hasMore bool, firstId NullableString, lastId NullableString) *ResponseFileList {
+func NewResponseFileList(data []ResponseFileListDataInner, hasMore bool, firstId NullableString, lastId NullableString, totalCount int64) *ResponseFileList {
 	this := ResponseFileList{}
 	this.Data = data
 	this.HasMore = hasMore
 	this.FirstId = firstId
 	this.LastId = lastId
+	this.TotalCount = totalCount
 	return &this
 }
 
@@ -150,6 +152,30 @@ func (o *ResponseFileList) SetLastId(v string) {
 	o.LastId.Set(&v)
 }
 
+// GetTotalCount returns the TotalCount field value
+func (o *ResponseFileList) GetTotalCount() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.TotalCount
+}
+
+// GetTotalCountOk returns a tuple with the TotalCount field value
+// and a boolean to check if the value has been set.
+func (o *ResponseFileList) GetTotalCountOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TotalCount, true
+}
+
+// SetTotalCount sets field value
+func (o *ResponseFileList) SetTotalCount(v int64) {
+	o.TotalCount = v
+}
+
 func (o ResponseFileList) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -164,6 +190,7 @@ func (o ResponseFileList) ToMap() (map[string]interface{}, error) {
 	toSerialize["has_more"] = o.HasMore
 	toSerialize["first_id"] = o.FirstId.Get()
 	toSerialize["last_id"] = o.LastId.Get()
+	toSerialize["total_count"] = o.TotalCount
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -181,6 +208,7 @@ func (o *ResponseFileList) UnmarshalJSON(data []byte) (err error) {
 		"has_more",
 		"first_id",
 		"last_id",
+		"total_count",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -214,6 +242,7 @@ func (o *ResponseFileList) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "has_more")
 		delete(additionalProperties, "first_id")
 		delete(additionalProperties, "last_id")
+		delete(additionalProperties, "total_count")
 		o.AdditionalProperties = additionalProperties
 	}
 
