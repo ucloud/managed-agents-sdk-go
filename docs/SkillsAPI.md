@@ -672,7 +672,7 @@ Name | Type | Description  | Notes
 
 ## ListSkills
 
-> ResponseSkillList ListSkills(ctx).Limit(limit).Page(page).Source(source).Offset(offset).Q(q).Execute()
+> ResponseSkillList ListSkills(ctx).Limit(limit).Page(page).Source(source).Offset(offset).Q(q).Order(order).Execute()
 
 查询 Skill 列表
 
@@ -696,10 +696,11 @@ func main() {
 	source := "source_example" // string |  (optional) (default to "custom")
 	offset := int64(56) // int64 |  (optional)
 	q := "q_example" // string |  (optional)
+	order := "order_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SkillsAPI.ListSkills(context.Background()).Limit(limit).Page(page).Source(source).Offset(offset).Q(q).Execute()
+	resp, r, err := apiClient.SkillsAPI.ListSkills(context.Background()).Limit(limit).Page(page).Source(source).Offset(offset).Q(q).Order(order).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SkillsAPI.ListSkills``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -725,6 +726,7 @@ Name | Type | Description  | Notes
  **source** | **string** |  | [default to &quot;custom&quot;]
  **offset** | **int64** |  | 
  **q** | **string** |  | 
+ **order** | **string** |  | 
 
 ### Return type
 

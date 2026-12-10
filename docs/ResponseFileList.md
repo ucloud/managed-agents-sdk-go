@@ -8,12 +8,13 @@ Name | Type | Description | Notes
 **HasMore** | **bool** |  | 
 **FirstId** | **NullableString** |  | 
 **LastId** | **NullableString** |  | 
+**TotalCount** | **int64** |  | 
 
 ## Methods
 
 ### NewResponseFileList
 
-`func NewResponseFileList(data []ResponseFileListDataInner, hasMore bool, firstId NullableString, lastId NullableString, ) *ResponseFileList`
+`func NewResponseFileList(data []ResponseFileListDataInner, hasMore bool, firstId NullableString, lastId NullableString, totalCount int64, ) *ResponseFileList`
 
 NewResponseFileList instantiates a new ResponseFileList object
 This constructor will assign default values to properties that have it defined,
@@ -128,6 +129,26 @@ SetLastId sets LastId field to given value.
 `func (o *ResponseFileList) UnsetLastId()`
 
 UnsetLastId ensures that no value is present for LastId, not even an explicit nil
+### GetTotalCount
+
+`func (o *ResponseFileList) GetTotalCount() int64`
+
+GetTotalCount returns the TotalCount field if non-nil, zero value otherwise.
+
+### GetTotalCountOk
+
+`func (o *ResponseFileList) GetTotalCountOk() (*int64, bool)`
+
+GetTotalCountOk returns a tuple with the TotalCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalCount
+
+`func (o *ResponseFileList) SetTotalCount(v int64)`
+
+SetTotalCount sets TotalCount field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

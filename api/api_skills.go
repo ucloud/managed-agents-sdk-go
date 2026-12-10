@@ -1673,6 +1673,7 @@ type ApiListSkillsRequest struct {
 	source *string
 	offset *int64
 	q *string
+	order *string
 }
 
 func (r ApiListSkillsRequest) Limit(limit int64) ApiListSkillsRequest {
@@ -1697,6 +1698,11 @@ func (r ApiListSkillsRequest) Offset(offset int64) ApiListSkillsRequest {
 
 func (r ApiListSkillsRequest) Q(q string) ApiListSkillsRequest {
 	r.q = &q
+	return r
+}
+
+func (r ApiListSkillsRequest) Order(order string) ApiListSkillsRequest {
+	r.order = &order
 	return r
 }
 
@@ -1762,6 +1768,9 @@ func (a *SkillsAPIService) ListSkillsExecute(r ApiListSkillsRequest) (*ResponseS
 	}
 	if r.q != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	}
+	if r.order != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "order", r.order, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

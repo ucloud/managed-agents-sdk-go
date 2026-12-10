@@ -296,7 +296,7 @@ Name | Type | Description  | Notes
 
 ## ListEnvironments
 
-> ResponseEnvironmentList ListEnvironments(ctx).Limit(limit).Page(page).Archived(archived).Offset(offset).Q(q).Order(order).Execute()
+> ResponseEnvironmentList ListEnvironments(ctx).Limit(limit).Page(page).Archived(archived).Offset(offset).Q(q).Order(order).IsBase(isBase).Execute()
 
 查询环境列表
 
@@ -321,10 +321,11 @@ func main() {
 	offset := int64(56) // int64 |  (optional)
 	q := "q_example" // string |  (optional)
 	order := "order_example" // string |  (optional)
+	isBase := "isBase_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EnvironmentsAPI.ListEnvironments(context.Background()).Limit(limit).Page(page).Archived(archived).Offset(offset).Q(q).Order(order).Execute()
+	resp, r, err := apiClient.EnvironmentsAPI.ListEnvironments(context.Background()).Limit(limit).Page(page).Archived(archived).Offset(offset).Q(q).Order(order).IsBase(isBase).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EnvironmentsAPI.ListEnvironments``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -351,6 +352,7 @@ Name | Type | Description  | Notes
  **offset** | **int64** |  | 
  **q** | **string** |  | 
  **order** | **string** |  | 
+ **isBase** | **string** |  | 
 
 ### Return type
 
