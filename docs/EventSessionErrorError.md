@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Code** | Pointer to **string** |  | [optional] 
 **Message** | **string** |  | 
 **RetryStatus** | [**EventSessionErrorErrorRetryStatus**](EventSessionErrorErrorRetryStatus.md) |  | 
+**McpServerName** | Pointer to **string** |  | [optional] 
 **Details** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
@@ -113,6 +114,31 @@ and a boolean to check if the value has been set.
 
 SetRetryStatus sets RetryStatus field to given value.
 
+
+### GetMcpServerName
+
+`func (o *EventSessionErrorError) GetMcpServerName() string`
+
+GetMcpServerName returns the McpServerName field if non-nil, zero value otherwise.
+
+### GetMcpServerNameOk
+
+`func (o *EventSessionErrorError) GetMcpServerNameOk() (*string, bool)`
+
+GetMcpServerNameOk returns a tuple with the McpServerName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMcpServerName
+
+`func (o *EventSessionErrorError) SetMcpServerName(v string)`
+
+SetMcpServerName sets McpServerName field to given value.
+
+### HasMcpServerName
+
+`func (o *EventSessionErrorError) HasMcpServerName() bool`
+
+HasMcpServerName returns a boolean if a field has been set.
 
 ### GetDetails
 
