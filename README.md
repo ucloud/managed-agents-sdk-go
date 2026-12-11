@@ -1,6 +1,6 @@
 # Managed Agents Go SDK
 
-Generated preview **v1.0.0-alpha.8**. Breaking redesign; no old root model aliases.
+Install with `go get github.com/ucloud/managed-agents-sdk-go@latest`.
 Module: `github.com/ucloud/managed-agents-sdk-go`.
 
 ```go
@@ -111,4 +111,4 @@ func main() {
 
 Set MANAGED_AGENTS_CA_FILE or WithCAFile for a private CA. TLS verification remains enabled;
 redirects never forward the key. No token-level deltas or automatic tool execution/approval.
-This preview is not tagged for release yet. See AGENTS.md and SOURCE-MANIFEST.json.
+See AGENTS.md and SOURCE-MANIFEST.json.
