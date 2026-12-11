@@ -234,6 +234,7 @@ api/null_only.go
 api/openapi.yaml
 api/response.go
 api/utils.go
+api/version.go
 client.go
 docs/AgentsAPI.md
 docs/CapacityExceededDetails.md
