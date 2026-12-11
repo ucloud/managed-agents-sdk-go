@@ -25,6 +25,7 @@ type EventSessionErrorError struct {
 	Code *string `json:"code,omitempty"`
 	Message string `json:"message"`
 	RetryStatus EventSessionErrorErrorRetryStatus `json:"retry_status"`
+	McpServerName *string `json:"mcp_server_name,omitempty"`
 	Details map[string]*interface{} `json:"details,omitempty"`
 }
 
@@ -154,6 +155,38 @@ func (o *EventSessionErrorError) SetRetryStatus(v EventSessionErrorErrorRetrySta
 	o.RetryStatus = v
 }
 
+// GetMcpServerName returns the McpServerName field value if set, zero value otherwise.
+func (o *EventSessionErrorError) GetMcpServerName() string {
+	if o == nil || IsNil(o.McpServerName) {
+		var ret string
+		return ret
+	}
+	return *o.McpServerName
+}
+
+// GetMcpServerNameOk returns a tuple with the McpServerName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventSessionErrorError) GetMcpServerNameOk() (*string, bool) {
+	if o == nil || IsNil(o.McpServerName) {
+		return nil, false
+	}
+	return o.McpServerName, true
+}
+
+// HasMcpServerName returns a boolean if a field has been set.
+func (o *EventSessionErrorError) HasMcpServerName() bool {
+	if o != nil && !IsNil(o.McpServerName) {
+		return true
+	}
+
+	return false
+}
+
+// SetMcpServerName gets a reference to the given string and assigns it to the McpServerName field.
+func (o *EventSessionErrorError) SetMcpServerName(v string) {
+	o.McpServerName = &v
+}
+
 // GetDetails returns the Details field value if set, zero value otherwise.
 func (o *EventSessionErrorError) GetDetails() map[string]*interface{} {
 	if o == nil || IsNil(o.Details) {
@@ -202,6 +235,9 @@ func (o EventSessionErrorError) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["message"] = o.Message
 	toSerialize["retry_status"] = o.RetryStatus
+	if !IsNil(o.McpServerName) {
+		toSerialize["mcp_server_name"] = o.McpServerName
+	}
 	if !IsNil(o.Details) {
 		toSerialize["details"] = o.Details
 	}

@@ -8932,6 +8932,7 @@ components:
           message: message
           retry_status:
             type: retrying
+          mcp_server_name: mcp_server_name
           details:
             key: ""
         pending_actions:
@@ -10576,6 +10577,8 @@ components:
           type: string
         retry_status:
           $ref: "#/components/schemas/Event_session_error_error_retry_status"
+        mcp_server_name:
+          type: string
         details:
           additionalProperties:
             nullable: true
@@ -11892,6 +11895,7 @@ components:
         message: message
         retry_status:
           type: retrying
+        mcp_server_name: mcp_server_name
         details:
           key: ""
       nullable: true
@@ -11904,6 +11908,8 @@ components:
           type: string
         retry_status:
           $ref: "#/components/schemas/Event_session_error_error_retry_status"
+        mcp_server_name:
+          type: string
         details:
           additionalProperties:
             nullable: true
